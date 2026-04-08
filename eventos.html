@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos — Paróquia</title>
+    <link rel="stylesheet" href="css/principal.css">
+</head>
+<body>
+    <header class="portal-header">
+        <div class="top-bar">
+            <h1>Paróquia — eventos</h1>
+            <span class="user" id="user-display-name"></span>
+            <button type="button" class="btn-sair" id="btn-sair">Sair</button>
+        </div>
+        <nav class="main-nav" aria-label="Navegação principal">
+            <ul class="nav-list">
+                <li><a href="pagina_principal.html" class="nav-link">Início</a></li>
+                <li>
+                    <details class="nav-dropdown">
+                        <summary class="nav-link">A Paróquia</summary>
+                        <div class="dropdown-menu">
+                            <a href="historia.html" class="dropdown-item">Nossa História</a>
+                            <a href="padroeiro.html" class="dropdown-item">Padroeiro(a)</a>
+                        </div>
+                    </details>
+                </li>
+                <li>
+                    <details class="nav-dropdown">
+                        <summary class="nav-link">Liturgia</summary>
+                        <div class="dropdown-menu">
+                            <a href="horario-missas.html" class="dropdown-item">Horário de Missas</a>
+                            <a href="eventos.html" class="dropdown-item">Calendário / Eventos</a>
+                            <a href="leituras.html" class="dropdown-item">Leituras</a>
+                        </div>
+                    </details>
+                </li>
+                <li><a href="eventos.html" class="nav-link" aria-current="page">Eventos</a></li>
+                <li><a href="contato.html" class="nav-link">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="portal-main">
+        <section class="hero hero--with-image">
+            <div class="hero-text">
+                <h2>Eventos paroquiais</h2>
+                <p>Veja os eventos do banco de dados, inscreva-se e cadastre novos (usuários autenticados).</p>
+            </div>
+            <figure class="hero-figure">
+                <img src="img/undraw_online-calendar_zaoc.svg" alt="" loading="lazy" decoding="async">
+            </figure>
+        </section>
+
+        <p id="events-global-msg" class="form-message events-msg" role="status" hidden></p>
+
+        <div class="portal-grid portal-grid--eventos">
+            <section class="card">
+                <h2>Cadastrar evento</h2>
+                <p class="muted-small">O evento é salvo na tabela <code>eventos</code> e fica visível para todos.</p>
+                <form id="form-novo-evento" class="form-eventos" novalidate>
+                    <div class="field">
+                        <label for="evt-nome">Nome</label>
+                        <input id="evt-nome" name="nome" type="text" required maxlength="100" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label for="evt-data">Data ou período</label>
+                        <input id="evt-data" name="data_evento" type="text" required maxlength="100" placeholder="Ex.: 2026-04-12 ou 12/04/2026">
+                    </div>
+                    <div class="field">
+                        <label for="evt-desc">Descrição <span class="optional">(opcional)</span></label>
+                        <textarea id="evt-desc" name="descricao" rows="3" maxlength="300"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="evt-igreja">Igreja <span class="optional">(opcional)</span></label>
+                        <select id="evt-igreja" name="igreja_id_igreja">
+                            <option value="">— Sem vínculo —</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary" id="btn-salvar-evento">Salvar evento</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Inscrições</h2>
+                <p class="muted-small">Ao clicar em <strong>Inscrever-me</strong>, o sistema grava na tabela <code>usuario_has_eventos</code>.</p>
+                <div id="lista-eventos" class="lista-eventos" aria-live="polite"></div>
+                <p id="lista-eventos-vazio" class="muted-small" hidden>Nenhum evento cadastrado.</p>
+            </section>
+        </div>
+    </main>
+    <script src="js/auth.js"></script>
+    <script src="js/eventos.js"></script>
+</body>
+</html>
